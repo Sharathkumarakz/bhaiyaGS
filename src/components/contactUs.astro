@@ -1,0 +1,167 @@
+---
+import contactUsBanner from "../assets/contactUsBanner.webp";
+---
+
+<style>
+  .subscribe-btn {
+    position: relative;
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .subscribe-btn:disabled {
+    background: #888;
+    cursor: not-allowed;
+  }
+
+  .loader {
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 0.7s linear infinite;
+    margin-left: 8px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+
+<div
+  id="contactUsComponent"
+  class="relative w-full h-[60svh] bg-cover bg-top flex flex-col gap-8 items-center justify-center"
+  style={`background-image: url(${contactUsBanner.src});`}
+>
+  <!-- <div class="absolute inset-0 bg-orange-500 opacity-50 z-10"></div>
+
+  <div class="absolute inset-0 bg-black opacity-30 z-20"></div>
+
+  <div
+    class="absolute inset-0 pointer-events-none z-30"
+    style="
+      background:
+        radial-gradient(circle at top left, rgba(0,0,0,0.6), transparent 40%),
+        radial-gradient(circle at top right, rgba(0,0,0,0.6), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(0,0,0,0.6), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(0,0,0,0.6), transparent 40%);
+    "
+  >
+  </div> -->
+
+  <h1
+    class="relative z-40 text-5xl text-white text-center font-bold drop-shadow-lg"
+  >
+    Subscribe to get the Latest News
+  </h1>
+  <h1
+    class="relative z-40 text-2xl text-center text-white font-thin drop-shadow-lg"
+  >
+    Don’t miss out on our latest news, updates, tips and special offers
+  </h1>
+  <form id="emailForm" class="z-40">
+    <div
+      class="w-[80svw] md:w-[30svw] h-[45px] md:h-[60px] bg-white z-40 rounded-md flex justify-between items-center overflow-hidden"
+    >
+      <div class="flex-1">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your mail"
+          type="text"
+          required
+          class="bg-transparent h-[60px] outline-none p-5 w-full flex-1"
+        />
+      </div>
+      <button
+        id="subscribeBtn"
+        type="submit"
+        class="w-[100px] md:w-[140px] h-[60px] bg-[#F9C06A] flex justify-center items-center font-semibold !text-[#603809] cursor-pointer"
+      >
+        <span class="btn-text">Subscribe</span>
+        <!-- <span class="loader" style="display:none;"></span> -->
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const subscribeBtn = document.getElementById("subscribeBtn");
+  const loader = subscribeBtn?.querySelector(".loader");
+  const btnText = subscribeBtn?.querySelector(".btn-text");
+  document
+    .getElementById("emailForm")
+    ?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const input = (e as any).target?.querySelector('input[name="email"]');
+      const email = input.value.trim();
+
+      // ✅ Basic email format validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+
+      // ✅ Prepare form data
+      const formData = new FormData();
+      formData.append("Email", email); // This gets logged in spreadsheet
+
+      try {
+        // Disable button to prevent multiple clicks
+        if (subscribeBtn) (subscribeBtn as any).disabled = true;
+
+        // Show loader
+        // (loader as any).style.display = "inline-block";
+        (btnText as any).textContent = "Subscribing...";
+        const res = await fetch(
+          "",
+          {
+            method: "POST",
+            body: formData,
+          },
+        );
+
+        const text = await res.text();
+        console.log("Raw response:", text);
+
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch (e) {
+          // (loader as any).style.display = "none";
+          (btnText as any).textContent = "Subscribe";
+        }
+
+        if (result && result.result === "success") {
+          // alert("Thanks for subscribing!");
+          input.value = ""; // Clear field
+          // Hide loader and enable button again
+          // (loader as any).style.display = "none";
+          (btnText as any).textContent = "Subscribed";
+        } else {
+          // (loader as any).style.display = "none";
+          (btnText as any).textContent = "Subscribe";
+          // alert("Failed: " + (result?.error || "Unknown error"));
+        }
+      } catch (err) {
+        // (loader as any).style.display = "none";
+        (btnText as any).textContent = "Subscribe";
+        console.error(err);
+      }
+    });
+</script>

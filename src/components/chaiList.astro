@@ -1,0 +1,320 @@
+---
+import chaiImg from "../assets/chai.png";
+---
+
+<style>
+  .menu {
+    width: 70svw;
+    margin: auto;
+    padding: 20px;
+    background: #fff3e2;
+  }
+  .tea-card {
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    padding: 60px;
+    margin-bottom: 40px;
+    align-items: center;
+    gap: 40px;
+  }
+  .image-wrapper {
+    background: #ffe6d2;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .image-wrapper img {
+  }
+  .tea-info {
+    flex: 1;
+    color: #603809;
+  }
+  .tea-name {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .tea-description {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  <style>
+  #menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for Firefox */
+  #menu {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+
+  .tea-img {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tea-img.show {
+  display: block;
+  opacity: 1;
+}
+</style>
+
+
+<div
+id="menu"
+
+  class="relative tea-menu abc bg-[#FFF3E2] max-h-[50svh] md:max-h-[80vh] overflow-hidden"
+>
+  <!-- Sticky container -->
+  <div
+    class="sticky top-0 md:top-[10vh] w-full h-[60vh] md:h-[70vh]  flex justify-center items-center z-10"
+  >
+    <div
+      id="myDiv" class="w-[90vw] sm:w-[80vw] md:max-w-[1080px] h-[80%] tea-menu bg-white rounded-xl flex flex-col md:flex-row relative"
+    >
+      <!-- Image - centered on mobile -->
+      <div class="w-full md:w-1/3 flex justify-center items-center p-4 md:p-0">
+        <div
+          class="image-wrapper h-[150px] w-[150px] sm:h-[200px] sm:w-[200px] md:h-[250px] md:w-[250px]"
+        >
+          <img
+          id="chai_image0"
+            class="w-full tea-img h-full  object-contain"
+            src="/teas/chai.png"
+            alt="Chai Image"
+          />
+
+             <img
+                 id="chai_image1"
+            class="w-full h-full tea-img object-contain"
+           src="/teas/IraniChai.png"
+            alt="Chai Image"
+          />
+
+             <img
+                 id="chai_image2"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/afganiTea.png"
+            alt="Chai Image"
+          />
+
+
+             <img
+                 id="chai_image3"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/dhumtea.png"
+            alt="Chai Image"
+          />
+
+
+             <img
+                id="chai_image4"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/sulaimani.png"
+            alt="Chai Image"
+          />
+
+
+        
+        </div>
+      </div>
+
+      <!-- Content - full width on mobile -->
+      <div
+        class="w-full md:w-2/3 flex flex-col items-start justify-center p-4 md:p-6 lg:p-8"
+      >
+        <div
+          id="header-display"
+          class="w-full transition-all duration-300 mb-2 md:mb-4"
+        >
+          <div
+            class="text-2xl sm:text-3xl md:text-4xl text-[#603809] font-bold"
+          >
+            Iranian Chai
+          </div>
+        </div>
+        <div id="content-display" class="w-full transition-all duration-300">
+          <div class="text-sm sm:text-base md:text-lg text-gray-700">
+            A delicately brewed tea inspired by Persian traditions...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll spacer -->
+  <div class="md:h-[200vh]"></div>
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = [
+    { name: "Iranian Chai", description: `A delicately brewed tea inspired by Persian traditions, Iranian Chai is known for its smooth, creamy texture and subtle sweetness.`},
+    { name: "Masala Chai", description: `Masala Chai is a robust and aromatic Indian tea made by brewing black tea with a dynamic mix of warming spices.` },
+    { name: "Zafrani Chai", description: `Zafrani Chai is a fragrant saffron-flavored tea with a rich golden color, delicately sweet and aromatic.` },
+    { name: "Dum Chai", description: `Dum Chai is a slow-cooked, deeply flavorful tea made by brewing over low heat in sealed kettles.`},
+    { name: "Sulaimani", description: `Sulaimani is a fragrant, spiced black tea served without milk, featuring a refreshing blend of lemon, mint, and subtle spices.`}
+  ];
+
+  const contentDisplay = document.getElementById("content-display");
+  const headerDisplay = document.getElementById("header-display");
+  const menuContainer = document.getElementById("menu");
+  const myDiv = document.getElementById("myDiv");
+  
+  let currentSection = 0;
+  let isScrolling = false;
+  let scrollTimeout: any;
+  let isCentered = false;
+
+  // Improved center detection
+  function checkIfCentered() {
+    if (!myDiv) return false;
+    
+    const rect = myDiv.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const viewportCenter = viewportHeight / 2;
+    const elementCenter = rect.top + (rect.height / 2);
+    
+    // Check if element is within 100px of viewport center
+    isCentered = Math.abs(elementCenter - viewportCenter) < 100;
+    return isCentered;
+  }
+
+  // Handle wheel events
+  function handleWheel(e: WheelEvent) {
+    if (!checkIfCentered()) return; // Only handle when centered
+    
+    const delta = e.deltaY;
+    
+    // Don't prevent default if at boundaries
+    if ((currentSection === 0 && delta < 0) || 
+        (currentSection === sections.length - 1 && delta > 0)) {
+      return;
+    }
+    
+    e.preventDefault();
+    
+    if (isScrolling) return;
+    isScrolling = true;
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => { isScrolling = false; }, 500);
+    
+    if (delta > 0) {
+      // Scroll down
+      if (currentSection < sections.length - 1) {
+        currentSection++;
+        updateContent();
+      }
+    } else {
+      // Scroll up
+      if (currentSection > 0) {
+        currentSection--;
+        updateContent();
+      }
+    }
+  }
+
+  // Handle touch events
+  let touchStartY = 0;
+  
+  function handleTouchStart(e: TouchEvent) {
+    touchStartY = e.touches[0].clientY;
+  }
+  
+  function handleTouchMove(e: TouchEvent) {
+    if (!checkIfCentered()) return;
+    
+    const touchY = e.touches[0].clientY;
+    const delta = touchStartY - touchY; // Positive when swiping up
+    
+    if (Math.abs(delta) < 10) return; // Ignore small movements
+    
+    // Don't prevent default if at boundaries
+    if ((currentSection === 0 && delta < 0) || 
+        (currentSection === sections.length - 1 && delta > 0)) {
+      return;
+    }
+    
+    e.preventDefault();
+    
+    if (isScrolling) return;
+    isScrolling = true;
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => { isScrolling = false; }, 500);
+
+    if (delta > 0) {
+      // Swipe up
+      if (currentSection < sections.length - 1) {
+        currentSection++;
+        updateContent();
+      }
+    } else {
+      // Swipe down
+      if (currentSection > 0) {
+        currentSection--;
+        updateContent();
+      }
+    }
+  }
+
+  // Update content and image
+  function updateContent() {
+    if (!headerDisplay || !contentDisplay) return;
+    
+    // Update text content
+    headerDisplay.innerHTML = `
+      <div class="text-2xl sm:text-3xl md:text-4xl text-[#603809] font-bold animate-fadeIn">
+        ${sections[currentSection].name}
+      </div>
+    `;
+    
+    contentDisplay.innerHTML = `
+      <div class="text-sm sm:text-base md:text-lg text-gray-700 animate-fadeIn">
+        ${sections[currentSection].description}
+      </div>
+    `;
+    
+    // Update image
+    updateImageView(currentSection);
+  }
+
+  function updateImageView(index: number) {
+    // Hide all images
+    document.querySelectorAll<HTMLElement>('[id^="chai_image"]').forEach(img => {
+      img.classList.remove('show');
+    });
+    
+    // Show current image
+    const activeImg = document.getElementById(`chai_image${index}`);
+    if (activeImg) {
+      setTimeout(() => {
+        activeImg.classList.add('show');
+      }, 10);
+    }
+  }
+
+  // Set up event listeners
+  window.addEventListener('wheel', handleWheel, { passive: false });
+  window.addEventListener('touchstart', handleTouchStart, { passive: false });
+  window.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+  // Initial setup
+  updateContent();
+  checkIfCentered();
+  
+  // Also check on scroll in case the element becomes centered
+  window.addEventListener('scroll', () => {
+    checkIfCentered();
+  });
+});
+
+</script>
+

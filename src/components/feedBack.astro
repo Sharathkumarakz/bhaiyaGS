@@ -1,0 +1,204 @@
+---
+import teaSplash from "../assets/teaSplash.webp";
+import arrow from "../assets/arrows/arrow.png";
+
+// // reviewer images
+// import userOne from "../assets/feedBackusers/userOne.jpg";
+// import userTwo from "../assets/feedBackusers/userTwo.png";
+// import userThree from "../assets/feedBackusers/userThree.jpg";
+
+
+
+const feedback = [
+  {
+    name: "Ethan Carter",
+    designation: "Tea Sommelier",
+    about: "The perfect blend of culture, science, and stories — just like my chai.",
+          image: "/public/feedBackusers/userThree.jpg"
+  },
+  {
+    name: "John",
+    designation: "Food Blogger",
+    about: "Never knew tea could have such a rich history until I stumbled upon Chai Pedia.",
+          image: "/public/feedBackusers/userThree.jpg"
+  },
+  {
+    name: "Liam Turner",
+    designation: "Café Owner",
+    about: "Feels like chatting with a tea-loving friend who knows everything about chai.",
+          image: "/public/feedBackusers/userThree.jpg"
+  }
+];
+
+---
+
+<div
+  class="h-auto pb-[250px] relative py-[100px] flex flex-col gap-5 justify-start items-center bg-[#FFF3E2]"
+>
+  <img
+    class="w-[350px] hidden lg:visible rotate-180 absolute right-0 top-32 z-40"
+    src={teaSplash.src}
+    alt=""
+  />
+
+  <h1 class="text-5xl text-center mt-6 !text-[#603809] font-bold">
+    Our Chai perfection feedback
+  </h1>
+  <h1 class="text-xl text-center max-w-[90svw]  font-thin text-[#0f0f0f]">
+    Our customers have amazing things to say about us
+  </h1>
+
+  <div class="w-[70svw]  md:w-[1080px] bg-white rounded-[20px] flex flex-col justify-center items-center relative min-h-[400px]">
+    <!-- Feedback Text -->
+    <h1 id="feedback-text" class="fade-text pt-10 text-sm md:text-xl text-center px-20">
+      {feedback[0].about}
+    </h1>
+
+    <!-- Person Info -->
+    <div class="w-full justify-center items-center mt-10 flex gap-5">
+      <!-- Reviewer Image -->
+      <div class="bg-[#e0e0e0] h-[80px] w-[80px] rounded-md overflow-hidden flex justify-center items-center">
+  
+        <img id="feedback-img0" src="/feedBackusers/userOne.jpg"
+
+ alt="" class="h-full w-full object-cover" />
+
+  <img id="feedback-img1" class="hidden" src="/feedBackusers/userTwo.png"
+
+ alt="" class="h-full w-full object-cover" />
+
+   <img id="feedback-img2" class="hidden"  src="/feedBackusers/userThree.jpg"
+
+ alt="" class="h-full w-full object-cover" />
+      </div>
+
+      <!-- Reviewer Name & Role -->
+      <div class="flex justify-center items-start flex-col">
+        <h1 id="feedback-name" class="fade-text text-[#603809] font-bold text-md md:text-2xl">
+          {feedback[0].name} 
+
+        </h1>
+        <h1 id="feedback-role" class="fade-text text-sm md:text-md">
+          {feedback[0].designation}  
+        </h1>
+      </div>
+    </div>
+
+    <!-- Left Arrow -->
+    <div
+      id="arrow-left"
+      class="cursor-pointer bg-[#F9C06A] h-[50px] w-[50px] md:h-[80px] md:w-[80px] rounded-2xl absolute top-[40%] left-[-26px] md:left-[-40px] flex justify-center items-center"
+    >
+      <img class="min-w-[18px]" src={arrow.src} alt="" />
+      
+    </div>
+
+    <!-- Right Arrow -->
+    <div
+      id="arrow-right"
+      class="cursor-pointer bg-[#F9C06A] h-[50px] w-[50px] md:h-[80px] md:w-[80px] rounded-2xl absolute top-[40%]  right-[-26px] md:right-[-40px] flex justify-center items-center"
+    >
+      <img class="w-[18px] rotate-180" src={arrow.src} alt="" />
+    </div>
+  </div>
+
+<img
+  class="w-[350px] h-[350px] rotate-[30deg] absolute left-0 bottom-2"
+  src={teaSplash.src}
+  alt=""
+/>
+
+</div>
+
+<style>
+.fade-text {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.fade-text.fade-out {
+  opacity: 0;
+}
+</style>
+
+<script>
+
+
+  
+const feedback = [
+  {
+    name: "Ethan Carter",
+    designation: "Tea Sommelier",
+    about: "The perfect blend of culture, science, and stories — just like my chai.",
+          image: "/feedBackusers/userOne.jpg"
+  },
+  {
+    name: "John",
+    designation: "Food Blogger",
+    about: "Never knew tea could have such a rich history until I stumbled upon Chai Pedia.",
+          image: "/feedBackusers/userTwo.png"
+  },
+  {
+    name: "Liam Turner",
+    designation: "Café Owner",
+    about: "Feels like chatting with a tea-loving friend who knows everything about chai.",
+          image: "/feedBackusers/userThree.jpg"
+  }
+];
+
+  let index = 0;
+
+
+  const textEl = document.getElementById("feedback-text");
+  const nameEl = document.getElementById("feedback-name");
+  const roleEl = document.getElementById("feedback-role");
+  const imgEl = document.getElementById("feedback-img");
+
+  function changeFeedback(newIndex: number) {
+    const elements = [textEl, nameEl, roleEl, imgEl];
+
+    // Fade out
+    elements.forEach(el => el?.classList.add("fade-out"));
+
+    setTimeout(() => {
+      index = (newIndex + feedback.length) % feedback.length;
+
+      if (textEl) textEl.textContent = feedback[index].about;
+      if (nameEl) nameEl.textContent = feedback[index].name;
+      if (roleEl) roleEl.textContent = feedback[index].designation;
+ updateImageView(index);
+function updateImageView(index:number) {
+  console.log(index);
+  
+  // Hide all feedback images
+  document.querySelectorAll('[id^="feedback-img"]').forEach(img => {
+    (img as any).style.display = "none";
+  });
+
+  // Show the current image
+  const activeImg = document.getElementById(`feedback-img${index}`);
+  console.log(activeImg,"active image");
+  if (activeImg) {
+    activeImg.style.display = "block";
+  }
+}
+  const indexEl = document.getElementById("sliderIndex");
+
+  // function updateIndexDisplay() {
+  if(indexEl)
+    indexEl.textContent = index.toString() as string;
+  // }
+
+      // Fade in
+      elements.forEach(el => el?.classList.remove("fade-out"));
+    }, 400); // matches CSS transition duration
+  }
+
+  document.getElementById("arrow-left")?.addEventListener("click", () => {
+    changeFeedback(index - 1);
+  });
+
+  document.getElementById("arrow-right")?.addEventListener("click", () => {
+    changeFeedback(index + 1);
+  });
+</script>

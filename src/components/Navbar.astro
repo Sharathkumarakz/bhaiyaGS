@@ -1,0 +1,119 @@
+---
+import applogo from "../assets/applogo.png";
+---
+
+<style>
+    .mobile-menu {
+        transition: max-height 0.3s ease-in-out;
+        overflow: hidden;
+    }
+
+    header.scrolled {
+        background-color: rgba(34, 34, 34, 0.9); /* dark background */
+        transition: background-color 0.3s ease;
+    }
+</style>
+
+<header id="main-header" class="fixed top-0 left-0 w-full z-[9999] text-white">
+    <!-- Navbar -->
+    <div
+        class="flex justify-between items-center  h-[100px] py-4 px-6 md:px-20 bg-transparent"
+    >
+        <!-- Logo -->
+        <div class="text-xl font-bold">
+            <img class="w-[200px]" src={applogo.src} alt="App Logo" />
+        </div>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex gap-10 text-xl">
+            <a href="#banner">Home</a>
+            <a href="#scroll-section">Menu</a>
+            <a href="#aboutUs">About Us</a>
+            <a href="#contactUsComponent">Contact Us</a>
+        </nav>
+
+        <!-- Hamburger Icon -->
+        <button
+            id="menu-btn"
+            class="md:hidden flex flex-col gap-1.5 w-8 h-8 items-center justify-center focus:outline-none"
+        >
+            <span class="w-full h-1 bg-white rounded"></span>
+            <span class="w-full h-1 bg-white rounded"></span>
+            <span class="w-full h-1 bg-white rounded"></span>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div
+        id="mobile-menu"
+        class="mobile-menu bg-[#222] md:hidden max-h-0 z-[9999] relative"
+    >
+        <nav class="flex flex-col gap-6 text-lg p-6">
+            <a href="#banner">Home</a>
+            <a href="#scroll-section">Menu</a>
+            <a href="#aboutUs">About Us</a>
+            <a href="#contactUsComponent">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<script>
+    const btn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const header = document.getElementById("main-header");
+
+    // Toggle mobile menu
+    btn?.addEventListener("click", () => {
+        if (mobileMenu) {
+            if (
+                mobileMenu.style.maxHeight &&
+                mobileMenu.style.maxHeight !== "0px"
+            ) {
+                mobileMenu.style.maxHeight = "0px";
+            } else {
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+            }
+        }
+    });
+
+    const body = document.querySelector(".body"); // or 'body' for the actual tag
+
+    body?.addEventListener("scroll", () => {
+        const scrollPos = body.scrollTop || document.documentElement.scrollTop;
+
+        if (scrollPos > 100) {
+            header?.classList.add("scrolled");
+        } else {
+            header?.classList.remove("scrolled");
+        }
+    });
+
+        // Close menu on link click
+    document.querySelectorAll("#mobile-menu a").forEach(link => {
+        link.addEventListener("click", () => {
+            if (mobileMenu) {
+                mobileMenu.style.maxHeight = "0px";
+            }
+        });
+    });
+
+        document.querySelectorAll("a[href^='#']").forEach(link => {
+        link.addEventListener("click", e => {
+            // alert("clicked")
+            if(window.innerWidth > 1080){
+
+                e.preventDefault();
+            }
+            const targetId = link.getAttribute("href")?.substring(1);
+            const targetElement = document.getElementById(targetId ?? '');
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+            // Close mobile menu after click
+            (mobileMenu as HTMLDivElement).style.maxHeight = "0px";
+        });
+    });
+</script>

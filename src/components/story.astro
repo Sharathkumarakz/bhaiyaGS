@@ -1,0 +1,83 @@
+---
+import teaSplash from "../assets/teaSplash.webp";
+import storyBanner from "../assets/storyBanner.webp";
+import charminar from "../assets/charminar.webp";
+---
+
+<div
+    class="py-[250px] relative bg-#FFF3E2 flex flex-col gap-20 justify-start items-center bg-[#FFF3E2]"
+    id="aboutUs"
+>
+           <img class="w-[350px] rotate-30 absolute left-0 top-2"  src={teaSplash.src} alt="" />
+
+    <div class="w-[80svw] md:max-w-[1080px] rounded-[40px] bg-white min-h-[600px] p-10">
+        <div class="flex flex-col md:flex-row gap-20">
+            <div class="flex-1">
+                <h1 class="mt-4 text-[30px] md:text-[42px] font-bold !text-[#603809]">
+                    Our Story
+                </h1>
+                <h1 class="text-[16px] md:text-[20px] mt-5">
+                    Every cup of tea is a cultural celebration. From the streets
+                    of Charminar to the U.S., our brews deliver the soul of
+                    Hyderabad- bold, aromatic, and unforgettable. Every cup of
+                    tea is a cultural celebration. From the streets of Charminar
+                    to the U.S., our brews deliver the soul of Hyderabad - bold,
+                    aromatic, and unforgettable. From the streets of Charminar
+                    to the U.S., our brews deliver the soul of Hyderabad - bold,
+                    aromatic, and unforgettable.
+                </h1>
+                <!-- <button
+                    class="mt-10 bg-[#603809] px-10 py-2 rounded-3xl text-white text-xl"
+                >
+                    Read More
+                </button> -->
+            </div>
+            <div
+                class="flex-1 bg-cover bg-no-repeat bg-center rounded-[40px] min-h-[200px] md:min-h-[520px]"
+                style={`background-image: url(${storyBanner.src});`}
+            >
+            </div>
+        </div>
+    </div>
+
+    <img
+        class="w-[350px] rotate-180 absolute right-0 bottom-32"
+        src={teaSplash.src}
+        alt=""
+    />
+
+
+
+</div>
+
+<div
+  class="relative w-full h-[80svh] bg-cover bg-top flex flex-col gap-8 items-center justify-center"
+  style={`background-image: url(${charminar.src});`}
+>
+  <!-- Orange overlay -->
+  <div class="absolute inset-0 bg-orange-500 opacity-50 z-10"></div>
+
+  <!-- Darker black overlay to darken overall background -->
+  <div class="absolute inset-0 bg-black opacity-30 z-20"></div>
+
+  <!-- Dark corners overlay -->
+  <div
+    class="absolute inset-0 pointer-events-none z-30"
+    style="
+      background:
+        radial-gradient(circle at top left, rgba(0,0,0,0.6), transparent 40%),
+        radial-gradient(circle at top right, rgba(0,0,0,0.6), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(0,0,0,0.6), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(0,0,0,0.6), transparent 40%);
+    "
+  ></div>
+
+  <!-- Your content -->
+  <h1 class="relative z-40 text-5xl text-white text-center font-bold drop-shadow-lg">
+    Enjoy a new blend of Chai
+  </h1>
+  <h1 class="relative z-40 text-2xl text-center text-white font-thin drop-shadow-lg max-w-[70svw]">
+    Explore all flavours of coffee with us. There is always a new cup worth experiencing
+  </h1>
+</div>
+<div class="tea-menu"></div> 

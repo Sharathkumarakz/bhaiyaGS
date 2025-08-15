@@ -1,0 +1,235 @@
+
+<style>
+  section {
+    height: 300vh; /* tall enough to scroll through */
+    position: relative;
+  }
+
+.sticky-box {
+  position: sticky;
+  top: 10svh;
+  height: calc(80svh); /* Leaves 10svh on top and bottom */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.fade {
+  transition: opacity 0.3s ease;
+  opacity: 1;
+}
+
+.fade-out {
+  opacity: 0;
+}
+
+.spacer {
+  height: 40vh; /* each scroll "stage" */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+
+<section id="scroll-section" class="!bg-[#FFF3E2]">
+  <div class="sticky-box !bg-[#FFF3E2] " id="sticky-text" style="color:blue;">
+    <div class="bg-white w-[90svw] md:w-[1080px] rounded-xl min-h-[70svh] md:min-h-[50svh] flex flex-col md:flex-row justify-between md:gap-10 p-10 md:p-20">
+      <div class="w-full md:w-1/3 flex justify-center items-center p-4 md:p-0 ">
+        <div
+          class="image-wrapper h-[200px] w-[230px] md:h-[280px] md:w-[280px] fade bg-[#ffe6d2] rounded-full"
+          id="image-container"
+        >
+          <img
+            id="chai_image0"
+            class="w-full tea-img h-full object-contain"
+            src="/teas/chai.png"
+            alt="Chai Image"
+          />
+          <img
+            id="chai_image1"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/IraniChai.png"
+            alt="Chai Image"
+          />
+          <img
+            id="chai_image2"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/afganiTea.png"
+            alt="Chai Image"
+          />
+          <img
+            id="chai_image3"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/dhumtea.png"
+            alt="Chai Image"
+          />
+          <img
+            id="chai_image4"
+            class="w-full h-full tea-img object-contain"
+            src="/teas/sulaimani.png"
+            alt="Chai Image"
+          />
+        </div>
+      </div>
+      <div class="flex justify-center items-start gap-5 flex-col flex-1">
+        <h1
+          id="sticky-header"
+          class="text-2xl sm:text-3xl md:text-4xl text-[#603809] font-bold fade"
+        >
+          Iranian Chai
+        </h1>
+        <h2
+          id="sticky-description"
+          class="text-sm sm:text-base !font-normal md:text-lg text-gray-700 text-start fade"
+        >
+          A delicately brewed tea inspired by Persian traditions, Iranian Chai is
+          known for its smooth, creamy texture and subtle sweetness.
+        </h2>
+      </div>
+      <div class="flex flex-col gap-5 max-w-[5px] ">
+        <div id="stage1" class="flex-1 bg-[#603809] w-[5px] rounded-3xl"></div>
+        <div id="stage2" class="flex-1 bg-[#e9e9e9] w-[5px] rounded-3xl"></div>
+
+        <div id="stage3" class="flex-1 bg-[#e9e9e9] w-[5px] rounded-3xl"></div>
+
+        <div id="stage4" class="flex-1 bg-[#e9e9e9] w-[5px] rounded-3xl"></div>
+
+        <div id="stage5" class="flex-1 bg-[#e9e9e9] w-[5px] rounded-3xl"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer" style="color:blue;"></div>
+  <div class="spacer" style="color:blue;"></div>
+  <div class="spacer" style="color:blue;"></div>
+  <div class="spacer" style="color:blue;"></div>
+  <div class="spacer" style="color:blue;"></div>
+</section>
+
+<script>
+const stickyHeader = document.getElementById('sticky-header');
+const stickyDescription = document.getElementById('sticky-description');
+const imageContainer = document.getElementById('image-container');
+const spacers = document.querySelectorAll('.spacer');
+const images = document.querySelectorAll('.tea-img');
+const scrollSection = document.getElementById('scroll-section');
+
+const sections = [
+  {
+    name: "Iranian Chai",
+    description: `A delicately brewed tea inspired by Persian traditions, Iranian Chai is known for its smooth, creamy texture and subtle sweetness.`,
+  },
+  {
+    name: "Masala Chai",
+    description: `Masala Chai is a robust and aromatic Indian tea made by brewing black tea with a dynamic mix of warming spices.`,
+  },
+  {
+    name: "Zafrani Chai",
+    description: `Zafrani Chai is a fragrant saffron-flavored tea with a rich golden color, delicately sweet and aromatic.`,
+  },
+  {
+    name: "Dum Chai",
+    description: `Dum Chai is a slow-cooked, deeply flavorful tea made by brewing over low heat in sealed kettles.`,
+  },
+  {
+    name: "Sulaimani",
+    description: `Sulaimani is a fragrant, spiced black tea served without milk, featuring a refreshing blend of lemon, mint, and subtle spices.`,
+  },
+];
+
+let currentIndex = 0;
+let isAnimating = false;
+
+const stageElements = [
+  document.getElementById('stage1'),
+  document.getElementById('stage2'),
+  document.getElementById('stage3'),
+  document.getElementById('stage4'),
+  document.getElementById('stage5')
+];
+
+function updateStages(index:any) {
+  stageElements.forEach((stage, i) => {
+    if (i <= index) {
+      (stage as HTMLElement).style.backgroundColor = "#603809"; // Active/Completed stage
+    } else {
+      (stage as HTMLElement).style.backgroundColor = "#e9e9e9"; // Inactive stage
+    }
+  });
+}
+
+function isDesktop() {
+  return window.innerWidth >= 768;
+}
+
+
+function updateStickyText() {
+  if (isAnimating && !isDesktop()) return;
+
+  const scrollSectionRect = (scrollSection as HTMLElement).getBoundingClientRect();
+  const scrollSectionTop = scrollSectionRect.top;
+  const scrollSectionHeight = scrollSectionRect.height;
+  
+  // Calculate how far we've scrolled through the section (0 to 1)
+  const scrollProgress = Math.max(0, Math.min(1, -scrollSectionTop / (scrollSectionHeight - window.innerHeight)));
+  
+  // Determine which section should be active based on scroll progress
+  const newIndex = Math.min(sections.length - 1, Math.floor(scrollProgress * sections.length));
+  
+  if (newIndex !== currentIndex && newIndex >= 0 && sections[newIndex]) {
+    isAnimating = true;
+    
+    // Fade out all fade elements
+    (stickyHeader as HTMLElement).classList.add('fade-out');
+    (stickyDescription as HTMLElement).classList.add('fade-out');
+    (imageContainer as HTMLElement).classList.add('fade-out');
+
+    setTimeout(() => {
+      // Update text content
+      (stickyHeader as HTMLElement).textContent = sections[newIndex].name;
+      (stickyDescription as HTMLElement).textContent = sections[newIndex].description;
+
+      // Update images visibility
+      images.forEach((img, idx) => {
+        (img as HTMLElement).style.display = idx === newIndex ? 'block' : 'none';
+      });
+
+      // Fade in again
+      (stickyHeader as HTMLElement).classList.remove('fade-out');
+      (stickyDescription as HTMLElement).classList.remove('fade-out');
+      (imageContainer as HTMLElement).classList.remove('fade-out');
+
+      currentIndex = newIndex;
+      updateStages(newIndex);
+      isAnimating = false;
+    }, isDesktop() ? 150 : 0); // Reduced from 500ms to 150ms for faster transitions
+  }
+}
+
+// Initially show first image only
+images.forEach((img, idx) => {
+  (img as HTMLElement).style.display = idx === 0 ? 'block' : 'none';
+});
+
+// Use throttling for better performance
+let ticking = false;
+function requestTick() {
+  if (!ticking) {
+    requestAnimationFrame(updateStickyText);
+    ticking = true;
+    setTimeout(() => { ticking = false; }, 16); // ~60fps
+  }
+}
+
+window.addEventListener('scroll', requestTick);
+window.addEventListener('resize', requestTick);
+window.addEventListener('wheel', requestTick);
+window.addEventListener('touchmove', requestTick);
+
+// Initial call
+updateStickyText();
+</script>

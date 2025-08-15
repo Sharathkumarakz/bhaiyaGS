@@ -1,0 +1,117 @@
+---
+import cultural from "../assets/cultural.webp";
+import cupLogo from "../assets/cuplogo.png";
+import playingGuitar from "../assets/events/playingGuitar.jpg";
+import blackTea from "../assets/events/blackTea.jpg";
+import singing from "../assets/events/singing.jpg";
+import teatable  from "../assets/events/teatable.jpg";
+---
+
+<div
+    class="flex-1 bg-cover bg-no-repeat bg-center h-auto py-[100px] relative flex flex-col justify-center items-center"
+    style={`background-image: url(${cultural.src});`}
+>
+    <img class="w-[50px]" src={cupLogo.src} alt="" />
+    <h1 class="text-5xl mt-6 text-white font-bold text-center">More than just a tea</h1>
+    <h1 class="text-xl max-w-[90svw] md:max-w-[1080px] md:font-thin text-center mt-6 text-white">
+        At Bhaiya GS, we don’t just serve tea — we craft experiences that stay
+        with you long after the last sip. Every cup is a reason to pause,
+        connect, and be present. It’s where strangers become friends, where
+        stories flow as freely as chai, and where the aroma of tradition blends
+        beautifully with the spirit of community. Here, tea is more than a drink
+        — it’s the heartbeat of togetherness.
+    </h1>
+
+    <div
+        class="flex flex-col  md:flex-row flex-wrap justify-center items-center gap-10 mt-10 max-w-[80svw]"
+    >
+        <div
+            class=" w-[80svw]  md:w-[510px] bg-opacity-50 bg-[#d3d3d3a6] min-h-[400px] p-5 rounded-[15px]"
+        >
+            <div
+                class="h-[200px] flex justify-center items-center rounded-[15px] overflow-hidden"
+            >
+                <img
+                    class="w-full h-full object-cover rounded-[15px]"
+                    src={playingGuitar.src}
+                    alt=""
+                />
+            </div>
+
+            <h1 class="mt-5 text-2xl text-[#603809] font-bold">Chai Nights</h1>
+            <h1 class="text-black mt-3 text-md">
+                Sip late into the night with friends over endless cups of masala
+                chai. Think open mic, laughter, and old Bollywood classics in
+                the background.
+            </h1>
+        </div>
+
+        <div
+            class="w-[80svw] md:w-[510px] bg-opacity-50 bg-[#d3d3d3a6] min-h-[400px] p-5 rounded-[15px]"
+        >
+            <div
+                class="h-[200px] flex justify-center items-center rounded-[15px] overflow-hidden"
+            >
+                <img
+                    class="w-full h-full object-cover rounded-[15px]"
+                    src={blackTea.src}
+                    alt=""
+                />
+            </div>
+
+            <h1 class="mt-5 text-2xl text-[#603809] font-bold">
+                Hyderabad Evenings
+            </h1>
+            <h1 class="text-black mt-3 text-md">
+                Weekly themed evenings celebrating the taste, tales, and
+                traditions of Hyderabad with live brewing and curated snack
+                menus.
+            </h1>
+        </div>
+
+        <div
+            class="w-[80svw]  md:w-[510px] bg-opacity-50 bg-[#d3d3d3a6] min-h-[400px] p-5 rounded-[15px]"
+        >
+            <div
+                class="h-[200px] flex justify-center items-center rounded-[15px] overflow-hidden"
+            >
+                <img
+                    class="w-full h-full object-cover rounded-[15px]"
+                    src={singing.src}
+                    alt=""
+                />
+            </div>
+
+            <h1 class="mt-5 text-2xl text-[#603809] font-bold">
+                Shayari Nights
+            </h1>
+            <h1 class="text-black mt-3 text-md">
+                Unplug from the noise of everyday life and step into a world of
+                rhythm and reflection. At our Shayari Nights, soulful Urdu
+                poetry and timeless ghazals fill the air
+            </h1>
+        </div>
+        <div
+            class="w-[80svw]  md:w-[510px] bg-opacity-50 bg-[#d3d3d3a6] min-h-[400px] p-5 rounded-[15px]"
+        >
+            <div
+                class="h-[200px] flex justify-center items-center rounded-[15px] overflow-hidden"
+            >
+                <img
+                    class="w-full h-full object-cover rounded-[15px]"
+                    src={teatable.src}
+                    alt=""
+                />
+            </div>
+
+            <h1 class="mt-5 text-2xl text-[#603809] font-bold">
+                Weekend Specials
+            </h1>
+            <h1 class="text-black mt-3 text-md">
+                Every Friday to Sunday, Bhaiya GS transforms into
+ a weekend destination for chai lovers. We roll out 
+a rotating lineup of exclusives.
+            </h1>
+        </div>
+    </div>
+</div>
