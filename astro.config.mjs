@@ -8,7 +8,7 @@ export default defineConfig({
         allowedHosts: [
           'localhost',
           '127.0.0.1',
-          'returns-recommendation-assess-web.trycloudflare.com' // your tunnel host
+          'movement-city-brighton-comics.trycloudflare.com' // your tunnel host
         ]
       }
   },

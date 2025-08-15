@@ -1,0 +1,132 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+import Footer from "../components/footer.astro";
+import teaSplash from "../assets/teaSplash.webp";
+import background from "/public/menu/menuBanner.jpg";
+import cooldrinks from "/public/menu/cooldrinksSplash.png";
+import cookies from "/public/menu/cookie.png";
+
+import teacup from "../assets/teacup.webp";
+
+
+
+  const teas = [
+    { name: "Iranian Chai", image: "/teas/chai.png"},
+    { name: "Masala Chai", image: "/teas/IraniChai.png" },
+    { name: "Zafrani Chai", image: "/teas/afganiTea.png" },
+    { name: "Dum Chai", image: "/teas/dhumtea.png"},
+    { name: "Sulaimani", image: "/teas/sulaimani.png"}
+  ];
+
+
+  const coolDrinks = [
+    { name: "Sharbat e mohabbat", image: "/cooldrinks/sharbath.png",isSpecial:true},
+  ];
+
+    const snacks = [
+    { name: "Usmania Biscuits,", image: "/snacks/usmaniaBuiscut.png"},
+    { name: "Bun Maska", image: "/snacks/bunMuska.png" },
+    { name: "Bun Malai", image: "/snacks/bunMalai.png" },
+  ];
+---
+
+<Layout>
+    <Navbar activeTab="menu" />
+
+    <div
+        id="banner"
+        class="relative w-full h-[90vh] bg-cover bg-bottom flex items-start justify-center text-white text-4xl font-bold flex-col max-w-[100svw]"
+        style={`background-image: url(${background.src});`}
+    >
+        <!-- Gradient overlay (black at top → transparent at bottom) -->
+        <div
+            class="absolute inset-0 bg-gradient-to-b from-black/100 via-transparent to-transparent"
+        >
+        </div>
+
+        <!-- Banner content -->
+        <div class="z-[100] p-10 md:px-20 max-w-[100svw]">
+            <h1 class="text-6xl md:text-5xl font-semibold">Menu</h1>
+            <h1
+                class="font-medium md:font-thin text-[18px] md:text-[26px] mt-10"
+            >
+                We pour comfort in every cup of tea, <br />
+                cool drinks to lift your spirits, <br />
+                and cookies to sweeten the moment. <br />
+                At Bhaiya G'S, tea is our heart — warm, soothing, and made just for
+                you.
+            </h1>
+        </div>
+    </div>
+
+    <div class="w-full min-h-[100svh] flex-col gap-2 flex justify-start items-center py-12 relative ">
+
+                <img class=" hidden lg:block md:w-[200px]   absolute left-30 top-10"  src={teacup.src} alt="" />
+
+          <img
+        class="w-[350px] hidden md:block rotate-180 absolute right-0 bottom-32"
+        src={teaSplash.src}
+        alt=""
+    />
+        <h1 class="text-[#603809] text-4xl font-bold ">Teas</h1>
+        <h1 class="text-xl">Where every cup tells a story</h1>
+
+        <div class="flex justify-center items-center md:max-w-[1080px] gap-3 mt-5 flex-wrap">
+          <div class="flex justify-center items-center md:max-w-[1080px] gap-3 mt-5 flex-wrap">
+  {teas.map((tea) => (
+    <div class="bg-[#dddddd] w-[300px] h-[300px] rounded-lg flex flex-col items-center justify-center p-4">
+      <img src={tea.image} alt={tea.name} class="w-[300px] h-[200px]  object-contain mb-4" />
+      <h2 class="text-xl font-semibold text-[#603809]">{tea.name}</h2>
+    </div>
+  ))}
+</div>
+
+
+             </div>
+    </div>
+
+
+        <div class="w-full min-h-[80svh] flex-col gap-2 flex justify-start items-center py-12  relative">
+                 <img class="w-[100px] md:w-[350px]  absolute left-0 top-2"  src={cooldrinks.src} alt="" />
+
+        <h1 class="text-[#603809] text-4xl font-bold ">Cool Drinks</h1>
+        <h1 class="text-xl">Refreshment, served cold</h1>
+
+        <div class="flex justify-center items-center md:max-w-[1080px] gap-3 mt-5 flex-wrap">
+                     <div class="flex justify-center items-center md:max-w-[1080px] gap-3 mt-5 flex-wrap">
+  {coolDrinks.map((coolDrinks) => (
+    <div class="bg-[#dddddd] w-[300px] h-[300px] rounded-lg flex flex-col items-center justify-center p-4">
+      <img src={coolDrinks.image} alt={coolDrinks.name} class="w-[300px] h-[200px]  object-contain mb-4" />
+      <h2 class="text-xl font-semibold text-[#603809]">{coolDrinks.name}</h2>
+ {coolDrinks.isSpecial && (
+      <h2 class="text-xl font-semibold text-black">Special!</h2>
+    )}
+    </div>
+  ))}
+</div>
+             </div>
+    </div>
+
+
+    
+        <div class="w-full min-h-[100svh] flex-col gap-2 flex justify-start items-center py-12  relative">
+          <img class="w-[100px] md:w-[350px]   absolute right-0 top-2"  src={cookies.src} alt="" />
+
+        <h1 class="text-[#603809] text-4xl font-bold ">Snacks</h1>
+        <h1 class="text-xl">Refreshment, served cold</h1>
+
+        <div class="flex justify-center items-center md:max-w-[1080px] gap-3 mt-5 flex-wrap">
+                     <div class="flex justify-center items-center md:max-w-[1080px] gap-3 mt-5 flex-wrap">
+  {snacks.map((snacks) => (
+    <div class="bg-[#dddddd] w-[300px] h-[300px] rounded-lg flex flex-col items-center justify-center p-4">
+      <img src={snacks.image} alt={snacks.name} class="w-[300px] h-[200px]  object-contain mb-4" />
+      <h2 class="text-xl font-semibold text-[#603809]">{snacks.name}</h2>
+    </div>
+  ))}
+</div>
+             </div>
+    </div>
+    <Footer />
+</Layout>

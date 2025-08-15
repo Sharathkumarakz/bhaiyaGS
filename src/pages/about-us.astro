@@ -1,0 +1,50 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+import Footer from "../components/footer.astro";
+import Story from "../components/story.astro";
+import teatable  from "../assets/events/teatable.jpg";
+
+---
+
+<Layout>
+    <Navbar activeTab="aboutUs"/>
+	<div class="bg-[#000000cc] mb-5 h-[100px]"></div>
+  <div class="w-screen h-auto mb-2 flex flex-col justify-start items-center">
+	<div class="lg:max-w-[1080px] w-[90svw] max-w-[90svw] md:w-[1080px]">
+		    <div
+        id="banner"
+        class="relative rounded-lg w-full h-[50vh] bg-cover bg-top flex items-start justify-center text-white text-4xl font-bold flex-col max-w-[100svw]"
+        style={`background-image: url(${teatable.src});`}
+    >
+
+        <div
+            class="z-[100] max-w-[1480px] p-10 md:px-20 md:flex gap-5 md:gap-20 justify-start"
+        >
+       
+  
+        </div>
+    </div>
+	</div>
+  </div>
+  <div class="w-screen h-auto mb-2 flex flex-col justify-start items-center">
+	<div class="lg:max-w-[1080px] w-[90svw] max-w-[90svw] md:w-[1080px] mt-5">
+		<h1 class="text-[#603809] text-4xl font-bold">About Us</h1>
+		<h1 class="pt-5 pb-20">At Bhaiya G’s, every cup of tea is a cultural celebration — a journey from Hyderabad’s vibrant heart to tea lovers across the globe.
+
+It begins in the narrow lanes near Charminar, where life hums with the sounds of vendors, the laughter of friends, and the hiss of chai being poured from kettle to cup. The air is thick with the fragrance of spices — cardamom, cinnamon, cloves — and the unmistakable aroma of strong, freshly brewed tea. This is where our story is rooted.
+
+From those bustling streets, our brews have traveled thousands of miles, carrying with them the soul of Hyderabad — bold in flavor, aromatic in spirit, and unforgettable in experience. We believe tea is more than a beverage; it’s a thread that connects moments, people, and memories.
+
+Our menu celebrates this belief — from traditional, soul-warming chai to innovative blends that surprise your taste buds. Pair them with our refreshing cool drinks, crafted to quench and revive, or indulge in our cookies and treats, each baked to add sweetness to your day.
+
+Whether you’re sipping at sunrise, taking a mid-day pause, or ending your evening with friends, Bhaiya G’s is your corner of comfort — a place where every cup is brewed with care, every flavor has a story, and every visit leaves you with a smile.
+
+From the streets of Charminar to cafés in the U.S., from our hands to yours — we pour our passion, heritage, and heart into every sip. Because here, tea isn’t just made. It’s celebrated.</h1>
+		</div>
+		</div>
+	</div>
+
+    <Footer />
+</Layout>

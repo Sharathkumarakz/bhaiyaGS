@@ -1,5 +1,6 @@
 ---
-import applogo from "../assets/applogo.png";
+import applogo from "/public/applogo.png";
+const { activeTab } = Astro.props;
 ---
 
 <style>
@@ -26,10 +27,10 @@ import applogo from "../assets/applogo.png";
 
         <!-- Desktop Menu -->
         <nav class="hidden md:flex gap-10 text-xl">
-            <a href="#banner">Home</a>
-            <a href="#scroll-section">Menu</a>
-            <a href="#aboutUs">About Us</a>
-            <a href="#contactUsComponent">Contact Us</a>
+            <a href="/" >Home</a>
+            <a href="/menu" class={activeTab === "menu" ? "text-yellow-500" : "text-white"}>Menu</a>
+            <a href="/about-us" class={activeTab === "aboutUs" ? "text-yellow-500" : "text-white"} >About Us</a>
+            <a href="/contact-us" class={activeTab === "contactUs" ? "text-yellow-500" : "text-white"}>Contact Us</a>
         </nav>
 
         <!-- Hamburger Icon -->
@@ -49,10 +50,10 @@ import applogo from "../assets/applogo.png";
         class="mobile-menu bg-[#222] md:hidden max-h-0 z-[9999] relative"
     >
         <nav class="flex flex-col gap-6 text-lg p-6">
-            <a href="#banner">Home</a>
-            <a href="#scroll-section">Menu</a>
-            <a href="#aboutUs">About Us</a>
-            <a href="#contactUsComponent">Contact Us</a>
+          <a href="/">Home</a>
+               <a href="/menu" class={activeTab === "menu" ? "text-yellow-500" : "text-white"}>Menu</a>
+            <a href="/about-us" class={activeTab === "aboutUs" ? "text-yellow-500" : "text-white"} >About Us</a>
+            <a href="/contact-us" class={activeTab === "contactUs" ? "text-yellow-500" : "text-white"}>Contact Us</a>
         </nav>
     </div>
 </header>
@@ -116,4 +117,46 @@ import applogo from "../assets/applogo.png";
             (mobileMenu as HTMLDivElement).style.maxHeight = "0px";
         });
     });
+
+
+    document.querySelectorAll('a[data-spa]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const url = link.getAttribute('href');
+    if (!url) return;
+    
+    fetch(url)
+      .then(res => res.text())
+      .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const newContent = doc.querySelector('#page-content'); // same ID in all pages
+        const currentContent = document.querySelector('#page-content');
+        if (newContent && currentContent) {
+          currentContent.innerHTML = newContent.innerHTML;
+          history.pushState({}, '', url);
+          window.scrollTo(0, 0);
+        } else {
+          location.href = url; // fallback
+        }
+      });
+  });
+});
+
+// Handle back/forward
+window.addEventListener('popstate', () => {
+  fetch(location.pathname)
+    .then(res => res.text())
+    .then(html => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const newContent = doc.querySelector('#page-content');
+      const currentContent = document.querySelector('#page-content');
+      if (newContent && currentContent) {
+        currentContent.innerHTML = newContent.innerHTML;
+        window.scrollTo(0, 0);
+      }
+    });
+});
+
 </script>

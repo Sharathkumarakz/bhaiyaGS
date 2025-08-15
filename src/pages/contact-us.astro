@@ -1,0 +1,149 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+import Footer from "../components/footer.astro";
+import contactUs from "/public/contactUs/contactUs.webp";
+import WhyAreWeDifferent from "../components/whyAreWeDifferent.astro";
+---
+
+<Layout>
+  <Navbar  activeTab="contactUs" />
+
+  <div
+    id="banner"
+    class="relative w-full min-h-[80vh] bg-cover bg-top flex items-center justify-center text-white text-4xl font-bold flex-col max-w-[100svw]"
+    style={`background-image: url(${contactUs.src});`}
+  >
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/100 via-transparent to-transparent"></div>
+
+    <!-- Banner content -->
+    <div
+      class="z-[100] max-w-[1480px] p-10 md:px-20 flex flex-col md:flex-row gap-5 md:gap-20 justify-between"
+    >
+      <div class="flex-1">
+        <h1 class="text-6xl md:text-5xl font-semibold pt-[150px] md:pt-0">
+          Get In Touch
+        </h1>
+        <h1 class="font-thin text-[18px] md:text-[26px] mt-10">
+          Whether you have a question about our teas, cool drinks,
+          cookies, or just want to share your thoughts, we’re here and
+          ready to chat. Drop us a message and we’ll get back to you
+          as soon as possible — because every great connection starts
+          with a good conversation (and maybe a cup of tea).
+        </h1>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contactForm" class="flex-1 flex flex-col gap-3 z-40">
+        <input
+          type="text"
+          name="Email"
+          class="bg-white !text-sm font-medium w-full max-w-[400px] rounded-md outline-none min-h-[40px] px-5 text-black"
+          placeholder="Enter your mail"
+        />
+        <input
+          type="tel"
+          name="Phone"
+          maxlength="10"
+
+          class="bg-white !text-sm font-medium w-full max-w-[400px] rounded-md outline-none min-h-[50px] px-5 text-black"
+          placeholder="Phone Number"
+        />
+        <textarea
+          name="Message"
+          class="bg-white !text-sm font-medium w-full max-w-[400px] rounded-md outline-none min-h-[200px] px-5 py-3 text-black"
+          placeholder="Message"
+        ></textarea>
+
+        <!-- Error message -->
+        <p id="formError" class="text-red-500 text-sm min-h-[20px]"></p>
+
+        <button
+          id="subscribeBtn"
+          type="submit"
+          class="text-[#603809] !text-[18px] font-medium bg-[#F9C06A] h-[50px] rounded-xl max-w-[400px] flex justify-center items-center"
+        >
+          <span class="btn-text">Subscribe</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <WhyAreWeDifferent />
+  <Footer />
+
+  <!-- Script -->
+<script>
+  const contactForm = document.getElementById("contactForm");
+  const subscribeBtn = document.getElementById("subscribeBtn");
+  const btnText = subscribeBtn?.querySelector(".btn-text");
+  const errorEl = document.getElementById("formError");
+
+  const validateForm = () => {
+    const email = (contactForm as any)?.Email?.value?.trim();
+    const phone = (contactForm as any)?.Phone?.value?.trim();
+    const message = (contactForm as any)?.Message?.value?.trim();
+
+    // All empty
+    if (!email && !phone && !message) {
+      (errorEl as any).textContent = "Please fill at least one field before subscribing.";
+      return false;
+    }
+
+    // Invalid email
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      (errorEl as any).textContent = "Please enter a valid email address.";
+      return false;
+    }
+
+    // Valid
+    (errorEl as any).textContent = "";
+    return true;
+  };
+
+  // Real-time validation on input change
+  contactForm?.addEventListener("input", validateForm);
+
+  // Submit handler
+  contactForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const formData = new FormData(contactForm as any);
+    try {
+      (subscribeBtn as any).disabled = true;
+      (btnText as any).textContent = "Subscribing...";
+
+      const res = await fetch(
+        "",
+        { method: "POST", body: formData }
+      );
+
+      const text = await res.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch {
+        (btnText as any).textContent = "Subscribe";
+      }
+
+      if (result?.result === "success") {
+        (contactForm as any).reset();
+        (btnText as any).textContent = "Subscribed";
+      } else {
+        (btnText as any).textContent = "Subscribe";
+        (errorEl as any).textContent = "Something went wrong. Please try again.";
+      }
+    } catch (err) {
+      console.error(err);
+      (btnText as any).textContent = "Subscribe";
+      (errorEl as any).textContent = "Network error. Please try again.";
+    } finally {
+      (subscribeBtn as any).disabled = false;
+    }
+  });
+</script>
+
+</Layout>
